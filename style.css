@@ -1,0 +1,49 @@
+/* Custom Styles */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa; /* Light grey background for contrast */
+}
+
+/* Card Improvements */
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-header {
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+}
+
+/* Hero Section */
+.hero-bg {
+    background: linear-gradient(135deg, #0d6efd 0%, #0099ff 100%);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navbar */
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Table Hover */
+.table-hover tbody tr:hover {
+    background-color: #f1f7ff;
+}
+
+/* Form inputs focus state */
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}

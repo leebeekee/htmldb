@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시맨틱 도서 관리 시스템</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+<body class="bg-light">
+
+    <!-- 1. PUBLIC HOME SECTION -->
+    <div id="home-section" class="fade-in">
+        <!-- Public Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-primary" href="#">🏫 시맨틱 학교도서관</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">도서 검색</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">공지사항</a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <button class="btn btn-primary btn-sm rounded-pill px-3" id="go-login-btn">관리자 로그인</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="bg-primary text-white text-center py-5 mb-4 hero-bg">
+            <div class="container">
+                <h1 class="display-4 fw-bold">지식의 바다에 오신 것을 환영합니다</h1>
+                <p class="lead mb-4">원하는 책을 검색하고, 새로운 지식을 탐험하세요.</p>
+                <div class="d-flex justify-content-center">
+                    <div class="input-group w-50 shadow-sm">
+                        <input type="text" class="form-control form-control-lg" id="public-search-input" placeholder="찾고 싶은 도서명을 입력하세요...">
+                        <button class="btn btn-light" type="button">🔍</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Public Content -->
+        <div class="container mb-5">
+            <h4 class="mb-3 border-start border-4 border-primary ps-3">📖 소장 도서 목록</h4>
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 text-center align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>도서명</th>
+                                    <th>저자</th>
+                                    <th>분류</th>
+                                    <th>상태</th>
+                                </tr>
+                            </thead>
+                            <tbody id="public-book-list">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="text-center py-4 text-muted bg-white border-top">
+            <small>&copy; 2026 Semantic School Library. All rights reserved.</small>
+        </footer>
+    </div>
+
+    <!-- 2. LOGIN SECTION (Hidden) -->
+    <div id="login-section" class="d-none container d-flex justify-content-center align-items-center vh-100">
+        <div class="card shadow p-4" style="max-width: 400px; width: 100%;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="card-title mb-0">관리자 로그인</h3>
+                    <button type="button" class="btn-close" aria-label="Close" id="back-home-btn"></button>
+                </div>
+                <p class="text-muted small">도서관 관리자 계정으로 접속하세요.</p>
+                <form id="login-form">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">아이디</label>
+                        <input type="text" class="form-control" id="username" placeholder="ID 입력" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">비밀번호</label>
+                        <input type="password" class="form-control" id="password" placeholder="PW 입력" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">로그인</button>
+                    <p class="text-danger mt-3 text-center d-none" id="login-error">아이디 또는 비밀번호가 잘못되었습니다.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. DASHBOARD SECTION (Hidden) -->
+    <div id="dashboard-section" class="d-none">
+        <!-- Header -->
+        <nav class="navbar navbar-dark bg-dark mb-4 shadow-sm">
+            <div class="container-fluid">
+                <span class="navbar-brand mb-0 h1">⚙️ 도서 관리 시스템 (관리자 모드)</span>
+                <button class="btn btn-outline-light btn-sm" id="logout-btn">로그아웃</button>
+            </div>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Left: Data Entry Form -->
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0">도서 등록 및 데이터 생성</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="book-form">
+                                <div class="mb-3">
+                                    <label for="book-title" class="form-label">표제 (Title)</label>
+                                    <input type="text" class="form-control" id="book-title" placeholder="도서명 입력" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="book-author" class="form-label">저자 (Author)</label>
+                                    <input type="text" class="form-control" id="book-author" placeholder="저자명 입력" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="book-publisher" class="form-label">출판사 (Publisher)</label>
+                                    <input type="text" class="form-control" id="book-publisher" placeholder="출판사 입력" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="book-year" class="form-label">발행년도 (Year)</label>
+                                    <input type="number" class="form-control" id="book-year" placeholder="YYYY" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="book-category" class="form-label">분류 및 메타데이터</label>
+                                    <select class="form-select" id="book-category">
+                                        <option value="전공">전공서적</option>
+                                        <option value="교양">교양서적</option>
+                                        <option value="논문">논문/잡지</option>
+                                        <option value="기타">기타</option>
+                                    </select>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary">
+                                        데이터 생성 (XML/RDF)
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Output & Search -->
+                <div class="col-md-9 mb-4">
+                    
+                    <!-- File Management Card -->
+                    <div class="card shadow-sm mb-3 border-warning">
+                        <div class="card-header bg-warning-subtle">
+                            <h6 class="mb-0 fw-bold">📁 XML 파일 관리 (File Management)</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-2">PC에 저장된 `library_data.xml` 파일을 불러오거나, 현재 작업 내용을 파일로 저장할 수 있습니다.</p>
+                            <div class="d-flex align-items-center">
+                                <input type="file" id="xml-file-input" class="form-control me-2" accept=".xml">
+                                <button id="xml-import-btn" class="btn btn-warning text-dark me-2 text-nowrap">불러오기</button>
+                                <button id="xml-download-btn" class="btn btn-dark text-nowrap">다운로드</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="mb-0">데이터 관리 대시보드</h5>
+                                <div class="input-group w-50" id="admin-search-group">
+                                    <input type="text" class="form-control form-control-sm" id="admin-search-input" placeholder="관리자 목록 검색...">
+                                    <button class="btn btn-outline-secondary btn-sm" type="button">검색</button>
+                                </div>
+                            </div>
+                            <!-- Tabs -->
+                            <ul class="nav nav-tabs card-header-tabs" id="admin-tabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="list-tab" data-bs-toggle="tab" data-bs-target="#tab-list-content" type="button" role="tab">📋 목록 보기</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="xml-tab" data-bs-toggle="tab" data-bs-target="#tab-xml-content" type="button" role="tab">📄 XML 소스</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="xpath-tab" data-bs-toggle="tab" data-bs-target="#tab-xpath-content" type="button" role="tab">� XML 검색(XPath)</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="rdf-tab" data-bs-toggle="tab" data-bs-target="#tab-rdf-content" type="button" role="tab">🔗 RDF (Turtle)</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="sparql-tab" data-bs-toggle="tab" data-bs-target="#tab-sparql-content" type="button" role="tab">⚡ RDF 검색(SPARQL)</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="graph-tab" data-bs-toggle="tab" data-bs-target="#tab-graph-content" type="button" role="tab">🕸️ 시각화</button>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="tab-content" id="admin-tab-content">
+                                <!-- List Tab -->
+                                <div class="tab-pane fade show active" id="tab-list-content" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0 text-center align-middle">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>표제</th>
+                                                    <th>저자</th>
+                                                    <th>출판사</th>
+                                                    <th>년도</th>
+                                                    <th>관리</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admin-book-list">
+                                                <!-- Sample Data -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                
+                                <!-- XML Source Tab -->
+                                <div class="tab-pane fade" id="tab-xml-content" role="tabpanel">
+                                    <label class="form-label fw-bold text-muted">Generated XML Database</label>
+                                    <textarea class="form-control code-view text-primary bg-light" id="xml-output" rows="15" readonly style="font-family: monospace; font-size: 0.9rem;"></textarea>
+                                </div>
+
+                                <!-- XPath Search Tab -->
+                                <div class="tab-pane fade" id="tab-xpath-content" role="tabpanel">
+                                    <label class="form-label fw-bold text-muted">XPath Query</label>
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" id="xpath-input" placeholder="예: //Book[Year>2020]/Title" value="//Book/Title">
+                                        <button class="btn btn-primary" id="run-xpath-btn">검색 실행</button>
+                                    </div>
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-muted">검색 결과</h6>
+                                            <ul id="xpath-result-list" class="list-group list-group-flush">
+                                                <li class="list-group-item bg-transparent text-muted">검색 버튼을 눌러주세요.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- RDF Source Tab -->
+                                <div class="tab-pane fade" id="tab-rdf-content" role="tabpanel">
+                                    <label class="form-label fw-bold text-muted">Generated RDF (Turtle) Database</label>
+                                    <textarea class="form-control code-view text-success bg-light" id="rdf-output" rows="15" readonly style="font-family: monospace; font-size: 0.9rem;"></textarea>
+                                </div>
+
+                                <!-- SPARQL Search Tab -->
+                                <div class="tab-pane fade" id="tab-sparql-content" role="tabpanel">
+                                    <label class="form-label fw-bold text-muted">SPARQL Query (Simulated)</label>
+                                    <textarea class="form-control mb-3" id="sparql-input" rows="3" style="font-family: monospace;">SELECT ?title ?author WHERE { 
+  ?b dc:date "2024" 
+}</textarea>
+                                    <button class="btn btn-primary mb-3" id="run-sparql-btn">검색 실행</button>
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-muted">검색 결과</h6>
+                                            <div id="sparql-result-area">
+                                                <span class="text-muted">쿼리를 실행해주세요.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Graph Viz Tab -->
+                                <div class="tab-pane fade" id="tab-graph-content" role="tabpanel">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label class="form-label fw-bold text-muted">RDF Graph Visualization</label>
+                                        <button class="btn btn-sm btn-outline-primary" id="refresh-graph-btn">새로고침</button>
+                                    </div>
+                                    <div id="graph-container" class="border bg-white" style="height: 400px; overflow: hidden; position: relative;">
+                                        <!-- SVG will be injected here -->
+                                        <div class="d-flex justify-content-center align-items-center h-100 text-muted">
+                                            데이터를 로드중입니다...
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer moved here or just end of body -->
+
+    <script src="script.js"></script>
+    <!-- Bootstrap JS (Optional for components like dropdowns, but helpful) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

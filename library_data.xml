@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Library>
+  <Book id="101">
+    <Title>시맨틱 웹의 세계</Title>
+    <Author>홍길동</Author>
+    <Publisher>미래출판사</Publisher>
+    <Year>2025</Year>
+    <Category>전공</Category>
+  </Book>
+  <Book id="102">
+    <Title>AI와 인문학</Title>
+    <Author>성춘향</Author>
+    <Publisher>고전북스</Publisher>
+    <Year>2024</Year>
+    <Category>교양</Category>
+  </Book>
+</Library>
